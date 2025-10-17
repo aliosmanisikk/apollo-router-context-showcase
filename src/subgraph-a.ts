@@ -1,30 +1,28 @@
 import { gql } from 'graphql-tag';
-import { isDefined, run } from './common';
+import { run } from './common';
 
 // The GraphQL schema
 const typeDefs = gql`
   extend schema
     @link(url: "https://specs.apollo.dev/federation/v2.11", import: ["@key", "@context", "@fromContext", "@external", "@shareable"])
 
-  type Cart @key(fields: "id", resolvable: false) @context(name: "cartContext") @shareable {
+  type Unit @key(fields: "id") {
     id: ID!
-    deliveryMethod: String! @external
+    isReturnable(productType: String @fromContext(field: "$lineItemContext { productType }")): Boolean!
   }
 
-  type LineItem @key(fields: "id") {
+  type LineItem @key(fields: "id") @context(name: "lineItemContext") {
     id: ID!
-    deliveryEstimation(deliveryMethod: String @fromContext(field: "$cartContext { deliveryMethod }")): Int!
+    productType: String! @external
   }
 `;
 
 // A map of functions which return data for the schema.
 const resolvers = {
-  LineItem: {
-    deliveryEstimation: (_: unknown, { deliveryMethod }: { deliveryMethod: string }) => {
-      if (deliveryMethod === 'home-delivery') {
-        return 2;
-      }
-      return 5;
+  Unit: {
+    isReturnable: ({ id }: { id: string }, { productType }: { productType: string }) => {
+      console.log('isReturnable called with:', { id, productType });
+      return id !== '3' && !(productType === 'Frame');
     },
   },
 };

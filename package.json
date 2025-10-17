@@ -9,17 +9,17 @@
     "start": "concurrently -k -s first -n subgraphs,router \"yarn subgraphs\" \"yarn router\""
   },
   "devDependencies": {
-    "@types/node": "^24.3.1",
+    "@types/node": "^24.8.0",
     "concurrently": "^9.2.1",
     "env-cmd": "^11.0.0",
     "nodemon": "^3.1.10",
     "prettier": "^3.6.2",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "@apollo/server": "^5.0.0",
-    "@apollo/subgraph": "^2.11.2",
+    "@apollo/subgraph": "^2.11.3",
     "graphql": "^16.11.0",
     "graphql-tag": "^2.12.6"
   }
