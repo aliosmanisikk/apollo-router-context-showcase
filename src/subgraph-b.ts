@@ -11,15 +11,10 @@ const typeDefs = gql`
     lineItems: [LineItem!]!
   }
 
-  type LineItem @key(fields: "id") @shareable {
+  type LineItem @key(fields: "id", resolvable: false) {
     id: ID!
     productType: String!
     quantity: Int!
-    units: [Unit!]!
-  }
-
-  type Unit @key(fields: "id") {
-    id: ID!
   }
 
   extend type Query {
@@ -34,17 +29,9 @@ const resolvers = {
       id: '1',
       deliveryMethod: 'home-delivery',
       lineItems: [
-        { id: '1', productType: 'Sunglass', quantity: 2, units: [{ id: '1' }, { id: '2' }] },
-        { id: '2', productType: 'Frame', quantity: 1, units: [{ id: '3' }] },
+        { id: '1', productType: 'Sunglass', quantity: 2 },
+        { id: '2', productType: 'Frame', quantity: 1 },
       ],
-    }),
-  },
-  LineItem: {
-    __resolveReference: (lineItem: { id: string }) => ({
-      id: lineItem.id,
-      productType: `Product ${lineItem.id}`,
-      quantity: lineItem.id === '1' ? 2 : 1,
-      units: lineItem.id === '1' ? [{ id: '1' }, { id: '2' }] : [{ id: '3' }],
     }),
   },
 };
